@@ -32,24 +32,10 @@ let tipoAtual = "Construção";
         });
     });
 
-    // --- NOVIDADE: Limpar ao voltar para a página ---
-    window.addEventListener('pageshow', (event) => {
-        // Se o histórico indicar que o usuário está voltando ou se a página foi persistida
-        if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
-            // Limpa o formulário visualmente
-            document.querySelectorAll('.item').forEach(i => i.checked = false);
-            campos.forEach(id => {
-                const campo = document.getElementById(id);
-                if(campo) campo.value = "";
-                localStorage.removeItem('gm_v2_' + id); // Remove do banco de dados
-            });
-        }
-    });
-
     function switchTab(tipo) {
         tipoAtual = tipo === 'construcao' ? "Construção" : "Reforma";
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        if(event && event.currentTarget) event.currentTarget.classList.add('active');
+        event.currentTarget.classList.add('active');
         document.getElementById('construcao').classList.remove('active');
         document.getElementById('reforma').classList.remove('active');
         document.getElementById(tipo).classList.add('active');
@@ -72,7 +58,7 @@ let tipoAtual = "Construção";
         }
 
         let selecionados = [];
-        document.querySelectorAll('.item:checked').forEach(i => selecionados.push("• " + i.value));
+        document.querySelectorAll('.item:checked').forEach(i => selecionados.push(i.value));
 
         if (selecionados.length === 0) {
             alert("Selecione ao menos um serviço.");
@@ -80,15 +66,15 @@ let tipoAtual = "Construção";
         }
 
         const numeroWhats = "54999154578"; 
-        
-        const mensagem = `*🏗️ GM OBRAS - NOVO ORÇAMENTO*%0A%0A` +
-                         `*SOLICITAÇÃO:* ${tipoAtual}%0A` +
-                         `*CLIENTE:* ${nome}%0A` +
-                         `*WHATSAPP:* ${tel}%0A` +
-                         `*CIDADE:* ${cidade}%0A` +
-                         `*ENDEREÇO:* ${endereco}%0A%0A` +
-                         `*📦 SERVIÇOS SELECIONADOS:*%0A${selecionados.join("%0A")}%0A%0A` +
-                         `*💡 OBSERVAÇÕES:*%0A${obs || "Nenhuma"}`;
+        const mensagem = `*GM OBRAS - SOLICITAÇÃO*%0A%0A` +
+                         `*Tipo:* ${tipoAtual}%0A` +
+                         `*Cliente:* ${nome}%0A` +
+                         `*Contato:* ${tel}%0A` +
+                         `*Local:* ${cidade} - ${endereco}%0A` +
+                         `*Serviços:* ${selecionados.join(", ")}%0A` +
+                         `*Obs:* ${obs}`;
 
+        // Limpa storage após o envio
+        campos.forEach(id => localStorage.removeItem('gm_v2_' + id));
         window.open(`https://wa.me/${numeroWhats}?text=${mensagem}`);
     }
