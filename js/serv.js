@@ -65,7 +65,7 @@ let tipoAtual = "Construção";
             return;
         }
 
-        const numeroWhats = "54999154578"; 
+        const numeroWhats = "5554999154578"; 
         const mensagem = `*GM OBRAS - SOLICITAÇÃO*%0A%0A` +
                          `*Tipo:* ${tipoAtual}%0A` +
                          `*Cliente:* ${nome}%0A` +
