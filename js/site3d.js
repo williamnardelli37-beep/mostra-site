@@ -65,10 +65,12 @@ function onScroll() {
   if (hs) { // galeria horizontal presa na tela
     const r = hs.getBoundingClientRect(), hp = Math.max(0, Math.min(1, -r.top / (hs.offsetHeight - vh)));
     track.style.setProperty('--hp', hp.toFixed(4));
+    const tx = hp * (track.offsetWidth - innerWidth + innerWidth * .08); // posição sem depender do transform (evita tremida)
     cards.forEach(c => {
-      const cr = c.getBoundingClientRect();
-      c.style.setProperty('--c', Math.max(-1.5, Math.min(1.5, (cr.left + cr.width / 2 - innerWidth / 2) / innerWidth)).toFixed(3));
+      const x = c.offsetLeft + c.offsetWidth / 2 - tx;
+      c.style.setProperty('--c', Math.max(-1.5, Math.min(1.5, (x - innerWidth / 2) / innerWidth)).toFixed(3));
     });
+
   }
 }
 addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });

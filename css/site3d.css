@@ -128,3 +128,14 @@ footer .cp{font-size:.82rem;color:#666;margin-top:6px}footer .cp a:hover{color:v
   footer{padding:60px 5vw 90px}
 }
 @media(max-width:420px){.rv{grid-template-columns:1fr}}
+
+/* ===== fix galeria Nossas obras no celular ===== */
+.hs-card{backface-visibility:hidden;-webkit-backface-visibility:hidden;isolation:isolate}
+.hs-card img{transform:translateZ(0);-webkit-user-drag:none}
+.hs-title{pointer-events:none}
+@media(max-width:820px){
+  .hs-pin{perspective:none;align-items:flex-end;padding-bottom:12svh}
+  .hs-track{transform:translate3d(calc(var(--hp,0)*-1*(100% - 100vw + 6vw)),0,0);transform-style:flat;padding:0 6vw;gap:14px}
+  .hs-card{flex-basis:78vw;height:52svh;height:52vh;height:52svh;transform:scale(calc(1 - var(--c,0)*var(--c,0)*.18));opacity:calc(1 - var(--c,0)*var(--c,0)*.5)}
+  .hs-title{top:calc(env(safe-area-inset-top) + 76px);left:6vw}
+}
